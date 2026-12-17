@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
-import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, FolderGit2, Globe, X } from 'lucide-react';
 import { UI_COPY, type Locale, type ProjectItem } from '../data/portfolioData';
 
 interface ProjectModalProps {
@@ -161,21 +161,43 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-5">
-            {project.repoUrl ? (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-[0.375rem] bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--on-accent)] no-underline transition-opacity hover:opacity-90"
-              >
-                <span>{labels.openRepo[locale]}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            ) : (
-              <span className="font-mono text-xs text-[var(--ink-muted)]">
-                {project.categoryLabel[locale]}
-              </span>
-            )}
+            <div className="flex flex-wrap items-center gap-3">
+              {project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-[0.375rem] bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--on-accent)] no-underline transition-opacity hover:opacity-90"
+                >
+                  <Globe className="h-4 w-4" aria-hidden="true" />
+                  <span>{labels.openLiveDemo[locale]}</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ) : null}
+
+              {project.repoUrl ? (
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex min-h-[2.75rem] items-center gap-2 rounded-[0.375rem] px-4 py-2 text-sm no-underline ${
+                    project.liveUrl
+                      ? 'border border-[var(--border)] bg-[var(--surface)] font-medium text-[var(--ink)] hover:border-[var(--accent)]'
+                      : 'bg-[var(--accent)] font-semibold text-[var(--on-accent)] transition-opacity hover:opacity-90'
+                  }`}
+                >
+                  <FolderGit2 className="h-4 w-4" aria-hidden="true" />
+                  <span>{labels.openRepo[locale]}</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ) : null}
+
+              {!project.liveUrl && !project.repoUrl ? (
+                <span className="font-mono text-xs text-[var(--ink-muted)]">
+                  {project.categoryLabel[locale]}
+                </span>
+              ) : null}
+            </div>
 
             <button
               type="button"

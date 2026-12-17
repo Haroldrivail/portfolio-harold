@@ -21,6 +21,7 @@ export interface ProjectItem {
   decisions: Record<Locale, string[]>;
   outcome: LocalizedText;
   stack: string[];
+  liveUrl?: string;
   repoUrl?: string;
   repoLabel?: string;
 }
@@ -169,10 +170,15 @@ export const UI_COPY = {
         en: 'Technical brief',
         de: 'Technische Analyse',
       },
+      liveDemo: {
+        fr: 'Démo',
+        en: 'Live',
+        de: 'Live',
+      },
       githubOtherText: {
-        fr: 'Autres dépôts ouverts (MealSearch, NewsFeeds, scripts d’automatisation)',
-        en: 'More open repositories (MealSearch, NewsFeeds, automation scripts)',
-        de: 'Weitere öffentliche Repositories (MealSearch, NewsFeeds, Automatisierung)',
+        fr: 'Autres dépôts publics (C#, Python, Docker, Exercism et scripts d’automatisation)',
+        en: 'More public repositories (C#, Python, Docker, Exercism, and automation scripts)',
+        de: 'Weitere öffentliche Repositories (C#, Python, Docker, Exercism und Automatisierung)',
       },
       githubOtherCta: {
         fr: 'Voir les dépôts GitHub',
@@ -243,6 +249,7 @@ export const UI_COPY = {
         decisions: { fr: 'Choix techniques & sécurité', en: 'Technical & Security Decisions', de: 'Technische & Sicherheitsentscheidungen' },
         outcome: { fr: 'Résultat vérifié', en: 'Verified Outcome', de: 'Verifiziertes Ergebnis' },
         stack: { fr: 'Technologies', en: 'Stack', de: 'Technologien' },
+        openLiveDemo: { fr: 'Ouvrir la démo live', en: 'Open live demo', de: 'Live-Demo öffnen' },
         openRepo: { fr: 'Ouvrir le dépôt GitHub', en: 'Open GitHub repository', de: 'GitHub-Repository öffnen' },
         close: { fr: 'Fermer', en: 'Close', de: 'Schließen' },
       },
@@ -411,6 +418,7 @@ const BASE_PROJECTS: ProjectItem[] = [
       de: 'Reaktionsschnelle mehrsprachige Plattform für Desktop und Mobilgeräte.',
     },
     stack: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS'],
+    liveUrl: 'https://nurse-silk.vercel.app',
   },
   {
     id: 'pulseboard',
@@ -450,6 +458,7 @@ const BASE_PROJECTS: ProjectItem[] = [
       de: 'Null npm-Sicherheitslücken, geprüfte mobile Stabilität und direkte Live-Anbindung der Dienste.',
     },
     stack: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Vite 8', 'Lucide'],
+    liveUrl: 'https://pulseboard-gules.vercel.app',
     repoUrl: 'https://github.com/Haroldrivail/PulseBoard',
     repoLabel: 'Haroldrivail/PulseBoard',
   },
@@ -491,6 +500,7 @@ const BASE_PROJECTS: ProjectItem[] = [
       de: 'Null npm-Schwachstellen, kein Layout-Shift und verifizierter App-übergreifender Rückfluss.',
     },
     stack: ['Next.js 16', 'TypeScript', 'Tailwind CSS v4', 'REST API', 'Security'],
+    liveUrl: 'https://newsletter-three-flax.vercel.app',
     repoUrl: 'https://github.com/Haroldrivail/newsletter',
     repoLabel: 'Haroldrivail/newsletter',
   },
@@ -532,12 +542,97 @@ const BASE_PROJECTS: ProjectItem[] = [
       de: 'Erfolgreicher Client- und SSR-Build, 0 Schwachstellen und systemgekoppeltes Farbschema.',
     },
     stack: ['React 19', 'React Router 8 SSR', 'Open-Meteo', 'TypeScript', 'Tailwind CSS v4'],
+    liveUrl: 'https://weather-bericht.vercel.app',
     repoUrl: 'https://github.com/Haroldrivail/WeatherBericht',
     repoLabel: 'Haroldrivail/WeatherBericht',
   },
   {
-    id: 'syswatch',
+    id: 'mealsearch',
     index: '08',
+    category: 'fullstack',
+    categoryLabel: { fr: 'Explorateur Culinaire', en: 'Culinary Explorer', de: 'Kulinarik-Webapp' },
+    title: 'MealSearch',
+    year: '2026',
+    role: { fr: 'Refonte React 19 & API TheMealDB', en: 'React 19 Redesign & TheMealDB Integration', de: 'React-19-Relaunch & TheMealDB-API' },
+    summary: {
+      fr: 'Explorateur culinaire React 19 (Botanical Kitchen) branché sur TheMealDB avec recherche par ingrédient/pays, favoris locaux persistants et zéro mur de connexion bloquant.',
+      en: 'Botanical Kitchen culinary explorer built with React 19, React Router, and Tailwind CSS v4 over TheMealDB with resilient favorites and clean lookup flows.',
+      de: 'Kulinarische Web-App auf React-19-Basis über TheMealDB mit Zutaten- und Länderfilter, persistenten Favoriten und robuster Fehlerbehandlung.',
+    },
+    context: {
+      fr: 'Refondre complètement l’application initiale pour supprimer les boucles réseau N+1, fiabiliser l’API TheMealDB et préserver les favoris locaux sans authentification contrainte.',
+      en: 'Refactor the legacy app to eliminate N+1 lookup storms, normalize API URL handling, and preserve local favorites cleanly without blocking guests.',
+      de: 'Grundlegende Überarbeitung zur Vermeidung von N+1-Abfragen, stabiler API-Anbindung und direkter Nutzung ohne Login-Zwang.',
+    },
+    decisions: {
+      fr: [
+        'Suppression des rafales de 60 requêtes lookup.php, normalisation des URL et élimination de la récursion infinie sur random.php.',
+        'Système visuel Botanical Kitchen, cartes à lien étiré accessibles, 0 px de décalage CLS sur le formulaire de connexion et audit npm à 0 vulnérabilité.',
+      ],
+      en: [
+        'Removed 60-request N+1 lookup.php cascades, normalized API base URLs, and fixed unbounded random.php retries.',
+        'Delivered the Botanical Kitchen design system, accessible stretched-link cards, zero login CLS, and 0 npm vulnerabilities.',
+      ],
+      de: [
+        'Beseitigung von 60-fachen N+1-Abfragen auf lookup.php sowie Bereinigung von random.php-Wiederholungen.',
+        'Botanical-Kitchen-Designsystem, barrierefreie Karten, kein Layout-Shift und 0 npm-Schwachstellen.',
+      ],
+    },
+    outcome: {
+      fr: 'Application React 19 / Vite 8 déployée sur Vercel avec audit sécurité à 0 vulnérabilité et stabilité mobile vérifiée.',
+      en: 'React 19 / Vite 8 app live on Vercel with 0 security vulnerabilities and verified mobile layout stability.',
+      de: 'React-19-/Vite-8-Anwendung produktiv auf Vercel mit 0 Sicherheitslücken.',
+    },
+    stack: ['React 19', 'React Router', 'Tailwind CSS v4', 'TheMealDB API', 'Vite 8'],
+    liveUrl: 'https://react-test-liart-three.vercel.app',
+    repoUrl: 'https://github.com/Haroldrivail/mealsearch',
+    repoLabel: 'Haroldrivail/mealsearch',
+  },
+  {
+    id: 'newsfeeds',
+    index: '09',
+    category: 'fullstack',
+    categoryLabel: { fr: 'Agrégateur Éditorial', en: 'Editorial News Feed', de: 'Redaktioneller News-Feed' },
+    title: 'NewsFeeds',
+    year: '2026',
+    role: { fr: 'Refonte Éditoriale & Intégration Hub', en: 'Editorial UI Redesign & Hub Integration', de: 'Redaktionelles UI-Design & Hub-Anbindung' },
+    summary: {
+      fr: 'Agrégateur d’actualités façon grand format éditorial avec catalogue de secours hors-ligne, proxy API propre et redirection intégrée vers Newsletter Hub.',
+      en: 'Broadsheet editorial news aggregator built with React and Vite, featuring a curated offline fallback catalog, clean API proxying, and Newsletter Hub callbacks.',
+      de: 'Redaktioneller Nachrichtenaggregator mit React und Vite, Offline-Ersatzkatalog, sauberem API-Proxy und direkter Newsletter-Hub-Anbindung.',
+    },
+    context: {
+      fr: 'Transformer un lecteur de flux basique en une interface éditoriale lisible, résistante aux quotas API externes et connectée au portail Newsletter Hub.',
+      en: 'Elevate a basic news reader into a resilient broadsheet reading experience capable of surviving API rate limits and integrating with Newsletter Hub.',
+      de: 'Ausbau eines einfachen Feed-Readers zu einer ausfallsicheren redaktionellen Oberfläche mit Anbindung an den Newsletter Hub.',
+    },
+    decisions: {
+      fr: [
+        'Remplacement complet d’une dépendance UI lourde par une grille éditoriale sur mesure (Newsreader + IBM Plex Sans) et visuels de couverture dédiés.',
+        'Catalogue de secours hors-ligne structuré en local et variables d’environnement unifiées (VITE_API_KEY, VITE_API_BASE_URL).',
+      ],
+      en: [
+        'Replaced heavy UI presets with a custom broadsheet editorial layout (Newsreader + IBM Plex Sans) and dedicated cover photography.',
+        'Added structured offline fallback articles and aligned environment variable handling cleanly.',
+      ],
+      de: [
+        'Umstellung auf ein eigenes redaktionelles Layout (Newsreader + IBM Plex Sans) mit kuratierten Cover-Grafiken.',
+        'Integrierter Offline-Fallback-Katalog und bereinigte Umgebungsvariablen.',
+      ],
+    },
+    outcome: {
+      fr: 'Edition éditoriale active en production sur Vercel et synchronisée avec PulseBoard et Newsletter Hub.',
+      en: 'Production editorial deployment live on Vercel and integrated with both PulseBoard and Newsletter Hub.',
+      de: 'Produktiv auf Vercel veröffentlicht und direkt mit PulseBoard sowie Newsletter Hub verbunden.',
+    },
+    stack: ['React', 'Tailwind CSS', 'Vite', 'Newsletter Hub', 'REST API'],
+    liveUrl: 'https://feeds-lake.vercel.app',
+    repoUrl: 'https://github.com/Haroldrivail/feeds',
+    repoLabel: 'Haroldrivail/feeds',
+  },
+  {
+    id: 'syswatch',
+    index: '10',
     category: 'systems-3d',
     categoryLabel: { fr: 'Programmation Système', en: 'Systems Programming', de: 'Systemprogrammierung' },
     title: 'SysWatch',
@@ -578,7 +673,7 @@ const BASE_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'armurerie-3d',
-    index: '09',
+    index: '11',
     category: 'systems-3d',
     categoryLabel: { fr: 'MDE & Three.js', en: 'MDE & Three.js', de: 'MDE & Three.js' },
     title: 'Armurerie 3D — ENSPD',
@@ -590,9 +685,9 @@ const BASE_PROJECTS: ProjectItem[] = [
       de: 'Interaktiver Three.js-3D-Konfigurator verbunden mit einer Eclipse-MDE-Werkzeugkette (Xtext, ATL, Acceleo).',
     },
     context: {
-      fr: 'Relier une grammaire métier formelle sous Eclipse à une application web 3D temps réel dotée d’une interface WCAG AA auditable.',
-      en: 'Bridge a formal Eclipse domain grammar to a real-time WebGL/Three.js web configurator with WCAG AA UI ergonomics.',
-      de: 'Verbindung einer formalen Eclipse-DSL mit einem echtzeitfähigen WebGL/Three.js-Konfigurator nach WCAG-AA-Standards.',
+      fr: 'Relier une grammaire métier formelle sous Eclipse (Armurerie3D) à une application web 3D temps réel (armurerie-web-3d) dotée d’une interface WCAG AA auditable.',
+      en: 'Bridge a formal Eclipse domain grammar (Armurerie3D) to a real-time WebGL/Three.js web configurator (armurerie-web-3d) with WCAG AA UI ergonomics.',
+      de: 'Verbindung einer formalen Eclipse-DSL (Armurerie3D) mit einem echtzeitfähigen WebGL/Three.js-Konfigurator nach WCAG-AA-Standards.',
     },
     decisions: {
       fr: [
@@ -614,8 +709,9 @@ const BASE_PROJECTS: ProjectItem[] = [
       de: '17/17 Tests bestanden, produktionsreifer Build und geprüftes 3D-Rendering.',
     },
     stack: ['Three.js', 'TypeScript', 'Eclipse Xtext', 'ATL / Acceleo', 'Python'],
-    repoUrl: 'https://github.com/Haroldrivail/Armurerie3D',
-    repoLabel: 'Haroldrivail/Armurerie3D',
+    liveUrl: 'https://armurerie-web-3d.vercel.app',
+    repoUrl: 'https://github.com/Haroldrivail/armurerie-web-3d',
+    repoLabel: 'Haroldrivail/armurerie-web-3d',
   },
 ];
 

@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { ArrowUpRight, FolderGit2 } from 'lucide-react';
+import { ArrowUpRight, FolderGit2, Globe } from 'lucide-react';
 import {
   IDENTITY,
   UI_COPY,
@@ -160,23 +160,37 @@ export function ProjectsSection({
                   ))}
                 </ul>
 
-                <div className="mt-4 flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[var(--accent)]">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                  <span className="inline-flex min-h-[2.75rem] items-center gap-1 font-mono text-xs font-medium text-[var(--accent)]">
                     <span>{copy.inspectCaseStudy[locale]}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
 
-                  {project.repoUrl ? (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="relative z-10 inline-flex min-h-[2.75rem] items-center gap-1.5 font-mono text-xs font-medium text-[var(--ink-muted)] no-underline hover:text-[var(--accent)]"
-                    >
-                      <FolderGit2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span>GitHub</span>
-                    </a>
-                  ) : null}
+                  <div className="relative z-10 flex items-center gap-3">
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[2.75rem] items-center gap-1.5 font-mono text-xs font-medium text-[var(--accent)] no-underline hover:underline"
+                      >
+                        <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>{copy.liveDemo[locale]}</span>
+                      </a>
+                    ) : null}
+
+                    {project.repoUrl ? (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[2.75rem] items-center gap-1.5 font-mono text-xs font-medium text-[var(--ink-muted)] no-underline hover:text-[var(--accent)]"
+                      >
+                        <FolderGit2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <span>GitHub</span>
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
               </div>
             </article>
