@@ -12,7 +12,7 @@ export function Hero({ locale }: HeroProps) {
       className="hero-band relative isolate flex items-end overflow-hidden border-b border-[var(--border)] bg-[#0c0f12] text-[#f3f5f7]"
     >
       <img
-        src="/hero-atelier.png"
+        src="/hero-atelier.webp"
         alt=""
         width={1344}
         height={756}

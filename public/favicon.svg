@@ -1,17 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <rect width="64" height="64" rx="10" fill="#101214" />
   <rect x="2.5" y="2.5" width="59" height="59" rx="8" stroke="#2A3036" stroke-width="2" />
-  <path
-    d="M15 21V43M15 32H29M29 21V43"
-    stroke="#2DD4BF"
-    stroke-width="4"
-    stroke-linecap="square"
-    stroke-linejoin="miter"
-  />
-  <path
-    d="M36 21H42C47.5228 21 51 24.5 51 32C51 39.5 47.5228 43 42 43H36V21Z"
-    stroke="#F1F3F5"
-    stroke-width="4"
-    stroke-linejoin="miter"
-  />
+  <polygon points="32,14 48,23 32,32 16,23" fill="#2DD4BF" fill-opacity="0.22" stroke="#2DD4BF" stroke-width="2.5" stroke-linejoin="round" />
+  <polygon points="16,23 32,32 32,50 16,41" fill="#2DD4BF" fill-opacity="0.08" stroke="#2DD4BF" stroke-width="2.5" stroke-linejoin="round" />
+  <polygon points="48,23 32,32 32,50 48,41" stroke="#F1F3F5" stroke-width="2.5" stroke-linejoin="round" />
 </svg>

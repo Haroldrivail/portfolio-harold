@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Download, Mail } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Download, Mail, Phone } from 'lucide-react';
 import { IDENTITY, UI_COPY, type Locale } from '../data/portfolioData';
 
 interface ContactFooterProps {
@@ -77,10 +77,22 @@ export function ContactFooter({ locale }: ContactFooterProps) {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-xs text-[var(--ink-muted)]">
-            {IDENTITY.fullName} · {IDENTITY.location}
-          </p>
+        <div className="mt-10 flex flex-col gap-4 border-t border-[var(--border)] pt-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-[var(--ink-muted)]">
+            <span>
+              {IDENTITY.fullName} · {IDENTITY.location}
+            </span>
+            {IDENTITY.phones.map((phone) => (
+              <a
+                key={phone.href}
+                href={phone.href}
+                className="inline-flex min-h-[2.75rem] items-center gap-1.5 tabular-nums text-[var(--ink)] no-underline hover:text-[var(--accent)]"
+              >
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+                <span>{phone.display}</span>
+              </a>
+            ))}
+          </div>
 
           <ul className="flex flex-wrap items-center gap-4 font-mono text-xs">
             <li>

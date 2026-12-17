@@ -152,20 +152,30 @@ export function Navbar({
       <div ref={innerRef} className="header-inner">
         <a
           href="#top"
-          className="inline-flex items-center gap-2.5 text-[var(--ink)] no-underline min-block-size-[2.75rem]"
+          aria-label="Harold Dongmo"
+          className="brand-signature inline-flex items-center gap-1.5 min-[360px]:gap-2.5 text-[var(--ink)] no-underline min-block-size-[2.75rem]"
         >
-          <span
-            aria-hidden="true"
-            className="inline-flex items-center justify-center rounded-[0.375rem] border border-[var(--border)] bg-[var(--card)] px-2 py-1 font-mono text-xs font-semibold text-[var(--accent)]"
-          >
-            {IDENTITY.shortMark}
+          <span aria-hidden="true" className="prism-scene">
+            <span className="prism-cube">
+              <span className="prism-face prism-face-front" />
+              <span className="prism-face prism-face-back" />
+              <span className="prism-face prism-face-right" />
+              <span className="prism-face prism-face-left" />
+              <span className="prism-face prism-face-top" />
+              <span className="prism-face prism-face-bottom" />
+            </span>
           </span>
-          <span className="hidden sm:inline font-display text-sm font-semibold tracking-normal">
-            Harold Dongmo
+          <span className="font-display text-base font-bold tracking-normal text-[var(--ink)]">
+            Harold
+            <span className="hidden sm:inline font-medium text-[var(--ink-muted)]">
+              {' '}
+              Dongmo
+            </span>
+            <span className="font-mono font-semibold text-[var(--accent)]">.</span>
           </span>
         </a>
 
-        <nav className="site-nav gap-2 sm:gap-3" aria-label="Navigation principale">
+        <nav className="site-nav gap-1.5 min-[360px]:gap-2 sm:gap-3" aria-label="Navigation principale">
           <ul id={menuId} ref={menuRef} className="site-menu">
             {UI_COPY.navItems.map((item) => {
               const isCurrent = activeSection === item.id;
@@ -206,7 +216,7 @@ export function Navbar({
                   type="button"
                   aria-pressed={active}
                   onClick={() => onLocaleChange(code)}
-                  className={`min-h-[2.5rem] min-w-[2rem] sm:min-w-[2.25rem] cursor-pointer rounded-[0.25rem] px-1.5 sm:px-2 font-mono text-xs font-medium uppercase transition-colors ${
+                  className={`min-h-[2.5rem] min-w-[1.875rem] min-[360px]:min-w-[2.125rem] sm:min-w-[2.25rem] cursor-pointer rounded-[0.25rem] px-1 min-[360px]:px-1.5 sm:px-2 font-mono text-xs font-medium uppercase transition-colors ${
                     active
                       ? 'bg-[var(--accent)] text-[var(--on-accent)]'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'

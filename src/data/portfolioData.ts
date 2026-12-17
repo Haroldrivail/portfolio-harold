@@ -72,9 +72,12 @@ export function isWorstCaseMode(): boolean {
 export const IDENTITY = {
   fullName: 'Harold Botrel Dongmo Ngouajio',
   displayName: 'Harold Botrel Dongmo',
-  shortMark: 'HD',
   location: 'Douala, Cameroun',
   email: 'dongrold@gmail.com',
+  phones: [
+    { display: '+237 653 149 884', href: 'tel:+237653149884' },
+    { display: '+237 657 202 023', href: 'tel:+237657202023' },
+  ],
   githubUrl: 'https://github.com/Haroldrivail',
   githubReposUrl: 'https://github.com/Haroldrivail?tab=repositories',
   linkedinUrl: 'https://www.linkedin.com/in/harold-dongmo-18a22a242',
