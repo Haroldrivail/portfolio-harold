@@ -13,31 +13,38 @@ export function SkillsSection({ locale }: SkillsSectionProps) {
       aria-labelledby="skills-heading"
       className="border-b border-[var(--border)] bg-[var(--bg)] py-[clamp(3rem,6vw,5rem)]"
     >
-      <div className="mx-auto max-w-[76rem] px-[clamp(1rem,3vw,2rem)]">
-        <p className="font-mono text-xs font-medium text-[var(--accent)]">// {copy.index}</p>
+      <div className="mx-auto max-w-[74rem] px-[clamp(1rem,3vw,2rem)]">
+        <p className="font-mono text-xs font-medium tabular-nums text-[var(--accent)]">
+          {copy.index}
+        </p>
         <h2
           id="skills-heading"
-          className="mt-1.5 text-[clamp(1.75rem,1.3rem+1.6vw,2.625rem)] font-bold text-[var(--ink)]"
+          className="mt-2 text-[clamp(2rem,1.4rem+2.2vw,3.5rem)] font-normal leading-[1.06] text-[var(--ink)]"
         >
           {copy.title[locale]}
         </h2>
 
-        <div className="mt-8 grid grid-cols-1 divide-y divide-[var(--border)] border-y border-[var(--border)] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+        <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3">
           {SKILL_PILLARS.map((pillar) => (
-            <div key={pillar.id} className="min-w-0 py-6 lg:px-6 lg:first:pl-0 lg:last:pr-0">
-              <p className="font-mono text-xs font-semibold text-[var(--accent)]">
-                [{pillar.index}]
+            <div
+              key={pillar.id}
+              className="min-w-0 border-t border-[var(--border)] pt-6"
+            >
+              <p className="font-mono text-xs tabular-nums text-[var(--accent)]">
+                {pillar.index}
               </p>
-              <h3 className="mt-2 text-xl font-bold text-[var(--ink)]">{pillar.title[locale]}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+              <h3 className="mt-2 text-2xl font-normal leading-snug text-[var(--ink)] sm:text-3xl">
+                {pillar.title[locale]}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">
                 {pillar.description[locale]}
               </p>
 
-              <ul className="mt-5 flex flex-wrap gap-2">
+              <ul className="mt-6 divide-y divide-[var(--border)] border-t border-[var(--border)]">
                 {pillar.items.map((item) => (
                   <li
                     key={item}
-                    className="rounded-[0.25rem] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--ink)]"
+                    className="py-2.5 text-sm text-[var(--ink)]"
                   >
                     {item}
                   </li>

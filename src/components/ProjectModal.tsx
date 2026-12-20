@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
-import { ArrowUpRight, CheckCircle2, FolderGit2, Globe, X } from 'lucide-react';
+import { ArrowUpRight, FolderGit2, Globe, X } from 'lucide-react';
 import { UI_COPY, type Locale, type ProjectItem } from '../data/portfolioData';
 
 interface ProjectModalProps {
@@ -79,19 +79,22 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
     >
       {project ? (
         <div className="flex max-h-[calc(100dvh-2.5rem)] flex-col overflow-y-auto p-6 sm:p-8">
-          <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
+          <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
             <div className="min-w-0">
-              <p className="font-mono text-xs font-medium text-[var(--accent)]">
-                {project.index} · {project.categoryLabel[locale]} ·{' '}
-                <span className="tabular-nums">{project.year}</span>
+              <p className="font-mono text-xs tabular-nums text-[var(--ink-muted)]">
+                <span className="text-[var(--accent)]">{project.index}</span>
+                <span aria-hidden="true"> · </span>
+                <span>{project.categoryLabel[locale]}</span>
+                <span aria-hidden="true"> · </span>
+                <span>{project.year}</span>
               </p>
               <h1
                 id={titleId}
-                className="mt-1.5 [overflow-wrap:anywhere] text-2xl font-bold text-[var(--ink)] sm:text-3xl"
+                className="mt-2 text-3xl font-normal leading-[1.08] text-[var(--ink)] [overflow-wrap:anywhere] sm:text-4xl"
               >
                 {project.title}
               </h1>
-              <p className="mt-1 text-sm font-medium text-[var(--ink-muted)]">
+              <p className="mt-1.5 text-sm text-[var(--ink-muted)]">
                 {project.role[locale]}
               </p>
             </div>
@@ -109,7 +112,7 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
 
           <div className="mt-6 space-y-6">
             <div>
-              <h2 className="font-mono text-xs font-semibold uppercase text-[var(--ink-muted)]">
+              <h2 className="font-mono text-xs font-medium text-[var(--ink-muted)]">
                 {labels.context[locale]}
               </h2>
               <p className="mt-2 text-base leading-relaxed text-[var(--ink)]">
@@ -117,25 +120,27 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
               </p>
             </div>
 
-            <div>
-              <h2 className="font-mono text-xs font-semibold uppercase text-[var(--ink-muted)]">
+            <div className="border-t border-[var(--border)] pt-5">
+              <h2 className="font-mono text-xs font-medium text-[var(--ink-muted)]">
                 {labels.decisions[locale]}
               </h2>
-              <ul className="mt-2.5 space-y-2.5">
+              <ul className="mt-3 space-y-2.5">
                 {project.decisions[locale].map((point) => (
-                  <li key={point} className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--ink)]">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
-                      aria-hidden="true"
-                    />
+                  <li
+                    key={point}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--ink)]"
+                  >
+                    <span aria-hidden="true" className="text-[var(--accent)]">
+                      —
+                    </span>
                     <span>{point}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-[0.375rem] border border-[var(--border)] bg-[var(--accent-tint)] p-4">
-              <h2 className="font-mono text-xs font-semibold uppercase text-[var(--accent)]">
+            <div className="border-l-2 border-[var(--accent)] bg-[var(--accent-tint)] py-3 pl-4 pr-4">
+              <h2 className="font-mono text-xs font-medium text-[var(--accent)]">
                 {labels.outcome[locale]}
               </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink)]">
@@ -143,20 +148,13 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
               </p>
             </div>
 
-            <div>
-              <h2 className="font-mono text-xs font-semibold uppercase text-[var(--ink-muted)]">
+            <div className="border-t border-[var(--border)] pt-5">
+              <h2 className="font-mono text-xs font-medium text-[var(--ink-muted)]">
                 {labels.stack[locale]}
               </h2>
-              <ul className="mt-2.5 flex flex-wrap gap-2">
-                {project.stack.map((tech) => (
-                  <li
-                    key={tech}
-                    className="rounded-[0.25rem] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--ink)]"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-2.5 font-mono text-xs leading-relaxed text-[var(--ink)] [overflow-wrap:anywhere]">
+                {project.stack.join(' · ')}
+              </p>
             </div>
           </div>
 
@@ -167,11 +165,11 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-[0.375rem] bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--on-accent)] no-underline transition-opacity hover:opacity-90"
+                  className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-[0.25rem] bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--on-accent)] no-underline transition-opacity hover:opacity-90"
                 >
-                  <Globe className="h-4 w-4" aria-hidden="true" />
+                  <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{labels.openLiveDemo[locale]}</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               ) : null}
 
@@ -180,15 +178,15 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex min-h-[2.75rem] items-center gap-2 rounded-[0.375rem] px-4 py-2 text-sm no-underline ${
+                  className={`inline-flex min-h-[2.75rem] items-center gap-2 rounded-[0.25rem] px-4 py-2 text-sm no-underline ${
                     project.liveUrl
-                      ? 'border border-[var(--border)] bg-[var(--surface)] font-medium text-[var(--ink)] hover:border-[var(--accent)]'
-                      : 'bg-[var(--accent)] font-semibold text-[var(--on-accent)] transition-opacity hover:opacity-90'
+                      ? 'border border-[var(--border-strong)] bg-[var(--surface)] font-medium text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
+                      : 'bg-[var(--accent)] font-medium text-[var(--on-accent)] transition-opacity hover:opacity-90'
                   }`}
                 >
-                  <FolderGit2 className="h-4 w-4" aria-hidden="true" />
+                  <FolderGit2 className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{labels.openRepo[locale]}</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               ) : null}
 
@@ -202,7 +200,7 @@ export function ProjectModal({ project, locale, onClose }: ProjectModalProps) {
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
-              className="inline-flex min-h-[2.75rem] cursor-pointer items-center rounded-[0.375rem] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--ink)] hover:border-[var(--accent)]"
+              className="inline-flex min-h-[2.75rem] cursor-pointer items-center rounded-[0.25rem] border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               {labels.close[locale]}
             </button>
