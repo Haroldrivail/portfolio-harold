@@ -153,7 +153,8 @@ export function Navbar({
         <a
           href="#top"
           aria-label="Harold Dongmo"
-          className="brand-signature inline-flex items-center gap-1.5 min-[360px]:gap-2.5 text-[var(--ink)] no-underline min-block-size-[2.75rem]"
+          onClick={() => setActiveSection('projets')}
+          className="brand-signature inline-flex min-h-[2.75rem] items-center gap-1.5 min-[360px]:gap-2.5 text-[var(--ink)] no-underline"
         >
           <span aria-hidden="true" className="prism-scene">
             <span className="prism-cube">
@@ -165,13 +166,10 @@ export function Navbar({
               <span className="prism-face prism-face-bottom" />
             </span>
           </span>
-          <span className="font-display text-base font-bold tracking-normal text-[var(--ink)]">
+          <span className="font-display text-xl font-normal leading-none tracking-normal text-[var(--ink)]">
             Harold
-            <span className="hidden sm:inline font-medium text-[var(--ink-muted)]">
-              {' '}
-              Dongmo
-            </span>
-            <span className="font-mono font-semibold text-[var(--accent)]">.</span>
+            <span className="hidden sm:inline text-[var(--ink-muted)]"> Dongmo</span>
+            <span className="text-[var(--accent)]">.</span>
           </span>
         </a>
 
@@ -206,7 +204,7 @@ export function Navbar({
           <div
             role="group"
             aria-label="Language"
-            className="inline-flex items-center rounded-[0.375rem] border border-[var(--border)] bg-[var(--card)] p-0.5"
+            className="inline-flex items-center rounded-[0.25rem] border border-[var(--border-strong)] bg-[var(--card)] p-0.5"
           >
             {LOCALES.map((code) => {
               const active = locale === code;
@@ -216,7 +214,7 @@ export function Navbar({
                   type="button"
                   aria-pressed={active}
                   onClick={() => onLocaleChange(code)}
-                  className={`min-h-[2.5rem] min-w-[1.875rem] min-[360px]:min-w-[2.125rem] sm:min-w-[2.25rem] cursor-pointer rounded-[0.25rem] px-1 min-[360px]:px-1.5 sm:px-2 font-mono text-xs font-medium uppercase transition-colors ${
+                  className={`min-h-[2.5rem] min-w-[1.85rem] min-[360px]:min-w-[2.1rem] sm:min-w-[2.25rem] cursor-pointer rounded-[0.1875rem] px-1 min-[360px]:px-1.5 sm:px-2 font-mono text-xs font-medium uppercase transition-colors ${
                     active
                       ? 'bg-[var(--accent)] text-[var(--on-accent)]'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
